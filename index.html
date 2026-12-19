@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Devansh Bhutani | Personal Profile</title>
+  <script>
+    // Set the theme before painting to avoid a flash of the wrong color.
+    (() => {
+      let saved;
+      try { saved = localStorage.getItem('profile-theme'); } catch (_) {}
+      const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light'
+        ? saved : systemDark ? 'dark' : 'light';
+    })();
+  </script>
+  <style>
+    :root {
+      --hand-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2227%22%20height%3D%2227%22%20viewBox%3D%220%200%2027%2027%22%3E%3Cpath%20d%3D%22M10%2015V5Q10%202%2012%202Q14%202%2014%205V11Q16%209%2018%2011Q20%2010%2021%2012Q24%2012%2024%2015V19Q23%2024%2019%2025H13Q10%2024%208%2021L4%2015Q3%2012%205%2012Q7%2012%2010%2016Z%22%20fill%3D%22%232b2140%22%20stroke%3D%22%23b69aff%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 12 3;
+      --profile-cursor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2227%22%20height%3D%2227%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%203.5%2028%2011.8%20Q31%2013%2027.5%2015%20L19%2018.7%2015.5%2027.5%20Q13.7%2031%2012%2027%20L3.2%205.5%20Q2.2%202.8%204%203.5Z%22%20fill%3D%22none%22%20stroke%3D%22%23b69aff%22%20stroke-width%3D%223.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E") 3 3;
+      color-scheme: light;
+      --page: #f3f5f9;
+      --surface: #ffffff;
+      --text: #172238;
+      --muted: #536176;
+      --border: #dce2ec;
+      --accent: #3459c9;
+      --soft: #edf2ff;
+      --shadow: 0 16px 36px rgba(27, 44, 78, .12), 0 30px 70px rgba(27, 44, 78, .08);
+      --card-glow: rgba(120, 105, 235, .16);
+      --card-glow-active: rgba(120, 105, 235, .29);
+      --card-highlight: rgba(255, 255, 255, .9);
+      --banner: #253c86;
+      --banner-line: rgba(255, 255, 255, .12);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111827;
+      --surface: #1c2638;
+      --text: #f0f4ff;
+      --muted: #b1bfd4;
+      --border: #35435a;
+      --accent: #a3b8ff;
+      --soft: #293a60;
+      --shadow: 0 16px 36px rgba(0, 0, 0, .32), 0 30px 70px rgba(0, 0, 0, .22);
+      --card-glow: rgba(139, 123, 255, .18);
+      --card-glow-active: rgba(139, 123, 255, .34);
+      --card-highlight: rgba(190, 186, 255, .24);
+      --banner: #20336c;
+      --banner-line: rgba(255, 255, 255, .1);
+    }
+    * { box-sizing: border-box; }
+    ::selection {
+      background: #bda5ff;
+      color: #241839;
+    }
+    h1, h2, .role, .college, .degree, .skill-detail, .copy-status {
+      cursor: var(--profile-cursor), auto;
+    }
+    body {
+      margin: 0;
+      cursor: var(--profile-cursor), auto;
+      min-height: 100vh;
+      background: var(--page);
+      background-image: radial-gradient(ellipse at 18% 15%, rgba(93, 176, 202, .15), transparent 55%),
+        radial-gradient(ellipse at 90% 85%, rgba(74, 137, 184, .13), transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    #water {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .page {
+      position: relative;
+      width: min(100% - 40px, 760px);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      align-content: center;
+      margin: 0 auto;
+      padding: 24px 0;
+    }
+    svg { width: 20px; height: 20px; flex: none; }
+    .theme-toggle {
+      position: absolute;
+      z-index: 1;
+      top: 16px;
+      right: 16px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 50%;
+      background: rgba(20, 35, 85, .3);
+      color: #fff3b0;
+      cursor: var(--hand-cursor), pointer;
+    }
+    .theme-toggle:hover { background: rgba(20, 35, 85, .55); }
+    .theme-toggle:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+    [data-theme="dark"] .theme-toggle { color: #d1ddff; }
+    .profile-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow), 0 0 24px var(--card-glow);
+    }
+    .profile-card:focus-within {
+      box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow), 0 0 34px var(--card-glow-active);
+    }
+    @media (hover: hover) {
+      .profile-card:hover {
+        box-shadow: inset 0 1px 0 var(--card-highlight), var(--shadow), 0 0 34px var(--card-glow-active);
+      }
+    }
+    .cover {
+      position: relative;
+      height: clamp(112px, 22vw, 172px);
+      overflow: hidden;
+      background: linear-gradient(115deg, var(--banner), #4164bd);
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(125deg, transparent 0 27px, var(--banner-line) 28px 29px, transparent 30px 54px);
+      mask-image: linear-gradient(to right, transparent, #000);
+    }
+    .card-content { padding: 0 clamp(22px, 5vw, 42px) clamp(26px, 5vw, 40px); }
+    .avatar {
+      --avatar-size: clamp(112px, 17vw, 152px);
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
+      margin-top: calc(var(--avatar-size) * -0.5);
+      border: 5px solid var(--surface);
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(145deg, #e6ddff, #a99bea);
+      box-shadow: 0 0 16px rgba(160, 137, 245, .4);
+      padding: 0;
+      cursor: var(--hand-cursor), pointer;
+      appearance: none;
+      touch-action: manipulation;
+    }
+    .avatar:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar-art { width: 100%; height: 100%; }
+    .avatar .happy-smile, .avatar .surprise-mouth, .avatar .sleepy-mouth,
+    .avatar .sunglasses, .avatar .wave-hand { display: none; }
+    .avatar.is-happy .happy-smile { display: block; }
+    .avatar.is-happy .neutral-smile { display: none; }
+    .avatar.is-happy .blush { opacity: 1; }
+    .avatar.is-happy .brows { transform: translateY(-2px); }
+    .avatar.is-waving .wave-hand, .avatar.is-waving .happy-smile,
+    .avatar.is-surprised .surprise-mouth, .avatar.is-sleepy .sleepy-mouth,
+    .avatar.is-sunglasses .sunglasses { display: block; }
+    .avatar:is(.is-waving, .is-surprised, .is-sleepy) .neutral-smile,
+    .avatar:is(.is-surprised, .is-sleepy) .happy-smile { display: none; }
+    .avatar.is-surprised .brows { transform: translateY(-4px); }
+    .avatar.is-sleepy .brows { transform: translateY(1px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .avatar .blush, .avatar .brows { transition: opacity .18s ease, transform .18s ease; }
+      .avatar.is-waving .wave-hand {
+        transform-origin: 32px 72px;
+        animation: wave-hand  .45s ease-in-out 5 alternate;
+      }
+    }
+    @keyframes wave-hand {
+      from { transform: rotate(-12deg); }
+      to { transform: rotate(14deg); }
+    }
+    .identity { margin-top: 18px; }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 5vw, 2.65rem);
+      line-height: 1.16;
+      letter-spacing: -.045em;
+      overflow-wrap: anywhere;
+    }
+    .typed-name::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: .85em;
+      margin-left: .12em;
+      background: currentColor;
+      vertical-align: -.05em;
+      animation: name-cursor 1s step-end infinite;
+    }
+    @keyframes name-cursor {
+      50% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typed-name::after { display: none; animation: none; }
+    }
+    .role { margin: 6px 0 0; color: var(--muted); font-size: 1.1rem; }
+    .education, .skills {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .education h2 { margin-bottom: 6px; }
+    .college { margin: 0; font-weight: 600; }
+    .degree { margin: 3px 0 0; color: var(--muted); }
+    h2 { margin: 0 0 14px; font-size: 1.05rem; letter-spacing: -.02em; }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .skill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      min-height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 650;
+      cursor: var(--hand-cursor), pointer;
+    }
+    .skill-badge svg { width: 17px; height: 17px; }
+    .skill-badge:hover, .skill-badge[aria-pressed="true"] { border-color: var(--accent); }
+    .skill-badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .skill-detail {
+      min-height: 3.6em;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .skill-badge:is(:hover, :focus-visible) svg { animation: skill-icon  .5s ease; }
+      .skill-badge[data-skill="ai"]:is(:hover, :focus-visible) svg { animation-name: skill-sparkle; }
+      .skill-badge[data-skill="prompt"]:is(:hover, :focus-visible) svg { animation-name: skill-pulse; }
+    }
+    @keyframes skill-icon {
+      0%, 100% { transform: translateX(0); }
+      35% { transform: translateX(-3px); }
+      70% { transform: translateX(3px); }
+    }
+    @keyframes skill-sparkle {
+      0%, 100% { transform: scale(1) rotate(0); }
+      50% { transform: scale(1.22) rotate(15deg); }
+    }
+    @keyframes skill-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
+    .contact {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+    .contact h2 { flex-basis: 100%; margin: 0 0 4px; }
+    .contact-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--soft);
+      color: var(--accent);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: var(--hand-cursor), pointer;
+    }
+    .contact-action.icon-link { padding: 9px; }
+    .contact-action:hover { border-color: var(--accent); }
+    .contact-action:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .copy-status { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+    @media (max-width: 420px) {
+      .page { width: calc(100% - 28px); }
+      .profile-card { border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      body, .profile-card, .theme-toggle, .avatar, .skill-badge {
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="water" aria-hidden="true"></canvas>
+  <main class="page">
+    <article class="profile-card" aria-labelledby="profile-name">
+      <div class="cover">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Dark mode" title="Toggle light and dark mode">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4m-5.5-6.5a6 6 0 1 1 7 0c-.9.7-1.5 1.5-1.5 2.5h-6c0-1-.6-1.8-1.5-2.5Z"/></svg>
+        </button>
+      </div>
+      <div class="card-content">
+        <button class="avatar" type="button" aria-label="Interact with character. Double-click for sunglasses." title="Click to surprise, double-click for sunglasses">
+          <svg class="avatar-art" aria-hidden="true" focusable="false" viewBox="4 2.5 92 92" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hoodie" x2="0" y2="1">
+                <stop stop-color="#7462b8"/>
+                <stop offset="1" stop-color="#403476"/>
+              </linearGradient>
+              <linearGradient id="face" x2=".8" y2="1">
+                <stop stop-color="#ffe1c5"/>
+                <stop offset="1" stop-color="#f4b891"/>
+              </linearGradient>
+            </defs>
+            <!-- A small collar and shoulders beneath the face -->
+            <path d="M27 79c3-5 11-8 18-10h10c7 2 15 5 18 10l-2 4q-21 7-42 0Z" fill="url(#hoodie)" stroke="#493b80" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M44 60v11q6 5 12 0V60Z" fill="#efb08d"/>
+            <path d="M44 69l6 5 6-5 5 2-7 7-4-4-4 4-7-7Z" fill="#9281ce" stroke="#51448d" stroke-width="1.3" stroke-linejoin="round"/>
+            <!-- Ears and face -->
+            <ellipse cx="25" cy="45" rx="4.5" ry="6" fill="#efae8c"/>
+            <ellipse cx="75" cy="45" rx="4.5" ry="6" fill="#efae8c"/>
+            <path d="M24 38c0-16 11-24 26-24s26 8 26 24v9c0 14-11 23-26 23s-26-9-26-23Z" fill="url(#face)" stroke="#bd826f" stroke-width="1.2"/>
+            <!-- Neat, softly swept hair -->
+            <path d="M24 40c-3-6-3-15 2-22 5-7 14-10 24-10 11 0 19 4 24 11 4 6 4 15 2 21l-3-5-2-8c-8 1-15-2-21-6-6 6-13 10-22 12Z" fill="#343052"/>
+            <path d="M30 23c6-7 14-11 23-11m-3 4c6 5 13 8 20 9" fill="none" stroke="#60577f" stroke-width="2" stroke-linecap="round"/>
+            <g class="brows" fill="none" stroke="#52405a" stroke-width="2.2" stroke-linecap="round">
+              <path d="M33 35q6-4 13-1m8 0q7-3 13 1"/>
+            </g>
+            <!-- Eye centers are also used by avatar.js -->
+            <g class="eye" data-x="39" data-y="43" transform="translate(39 43)">
+              <ellipse class="eye-white" rx="7.2" ry="8.2" fill="#fffaf3"/>
+              <g class="pupil">
+                <ellipse rx="4" ry="5.3" fill="#38304e"/>
+                <circle cx="-1.3" cy="-2.1" r="1.5" fill="white"/>
+              </g>
+            </g>
+            <g class="eye" data-x="61" data-y="43" transform="translate(61 43)">
+              <ellipse class="eye-white" rx="7.2" ry="8.2" fill="#fffaf3"/>
+              <g class="pupil">
+                <ellipse rx="4" ry="5.3" fill="#38304e"/>
+                <circle cx="-1.3" cy="-2.1" r="1.5" fill="white"/>
+              </g>
+            </g>
+            <g class="blush" fill="#ed8495" opacity=".65">
+              <ellipse cx="31" cy="54" rx="5" ry="2.8"/>
+              <ellipse cx="69" cy="54" rx="5" ry="2.8"/>
+            </g>
+            <path class="neutral-smile" d="M44 58q6 6 12 0" fill="none" stroke="#945464" stroke-width="2.2" stroke-linecap="round"/>
+            <g class="happy-smile">
+              <path d="M42 57q8 4 16 0c-1 10-15 10-16 0Z" fill="#804454"/>
+              <path d="M46 64q4-4 8 0-4 3-8 0Z" fill="#ed8897"/>
+            </g>
+            <ellipse class="surprise-mouth" cx="50" cy="59" rx="4" ry="5" fill="#804454"/>
+            <path class="sleepy-mouth" d="M46 59q4-5 8 0q-4 5-8 0Z" fill="#945464"/>
+            <g class="sunglasses">
+              <path d="M29 39l3 1m36 0 3-1M46 42q4-3 8 0" fill="none" stroke="#29283e" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M32 39h14l2 3-2 7q-7 4-13 0l-2-7Z M54 42l2-3h12l1 3-2 7q-6 4-13 0Z" fill="#34304d" stroke="#29283e" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M35 43l4-3m19 3 4-3" stroke="#a99ce3" stroke-width="1.6" stroke-linecap="round"/>
+            </g>
+            <g class="wave-hand">
+              <path d="M34 76q-12-4-15-17l6-3q3 10 12 13Z" fill="url(#hoodie)" stroke="#493b80" stroke-width="1.2"/>
+              <path d="M19 61l-3-7-3-5q-1-3 1-3l4 4-2-9q0-3 2-2l3 9-1-11q1-3 3-1l1 11 1-7q2-2 3 0l-1 12-3 8Z" fill="url(#face)" stroke="#bd826f" stroke-width="1" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </button>
+        <div class="identity">
+          <h1 id="profile-name" aria-label="Devansh Bhutani"><span class="typed-name" aria-hidden="true">Devansh Bhutani</span></h1>
+          <p class="role">Software Developer</p>
+        </div>
+        <section class="education" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education</h2>
+          <p class="college">Indian Institute of Technology Roorkee</p>
+          <p class="degree">B.Tech in Electronics and Communication Engineering</p>
+        </section>
+        <section class="skills" aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical skills</h2>
+          <ul class="skill-list">
+            <li><button class="skill-badge" type="button" data-skill="fullstack" data-description="Building web applications across the frontend, backend, and databases." aria-pressed="false" aria-controls="skill-detail">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg>
+              Full-stack development
+            </button></li>
+            <li><button class="skill-badge" type="button" data-skill="ai" data-description="Exploring and integrating AI models that generate text, images, or code." aria-pressed="false" aria-controls="skill-detail">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></svg>
+              Generative AI
+            </button></li>
+            <li><button class="skill-badge" type="button" data-skill="prompt" data-description="Designing and refining instructions to guide AI models toward useful responses." aria-pressed="false" aria-controls="skill-detail">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>
+              Prompt engineering
+            </button></li>
+          </ul>
+          <p class="skill-detail" id="skill-detail" aria-live="polite">Hover or select a skill for details.</p>
+        </section>
+        <nav class="contact" aria-label="Contact and social links">
+          <h2>Contact me</h2>
+          <button class="contact-action" id="copy-email" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span id="copy-label">Copy email</span>
+          </button>
+          <a class="contact-action icon-link" href="https://www.linkedin.com/in/devansh-bhutani-a3aab840b?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4ZM3.4 9.5H7V21H3.4Zm6 0h3.5v1.6h.1a3.9 3.9 0 0 1 3.5-1.9c3.7 0 4.4 2.4 4.4 5.5V21h-3.6v-5.6c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.4Z"/></svg>
+          </a>
+          <a class="contact-action icon-link" href="https://github.com/devanshbhutani" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.61-3.37-1.18-3.37-1.18-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.5 9.5 0 0 1 12 7.98c.85 0 1.7.11 2.5.34 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.59c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          </a>
+          <span class="copy-status" id="copy-status" role="status" aria-live="polite"></span>
+        </nav>
+      </div>
+    </article>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+    let hasManualTheme = false;
+    try { hasManualTheme = ['light', 'dark'].includes(localStorage.getItem('profile-theme')); } catch (_) {}
+
+    function updateTheme(theme) {
+      root.dataset.theme = theme;
+      const dark = theme === 'dark';
+      toggle.setAttribute('aria-pressed', String(dark));
+    }
+    updateTheme(root.dataset.theme);
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      hasManualTheme = true;
+      updateTheme(theme);
+      try { localStorage.setItem('profile-theme', theme); } catch (_) {}
+    });
+    systemTheme.addEventListener('change', event => {
+      if (!hasManualTheme) updateTheme(event.matches ? 'dark' : 'light');
+    });
+
+    const badges = [...document.querySelectorAll('.skill-badge')];
+    const skillDetail = document.getElementById('skill-detail');
+    let hoveredSkill = null, focusedSkill = null, selectedSkill = null;
+
+    function showSkill() {
+      const skill = hoveredSkill || focusedSkill || selectedSkill;
+      skillDetail.textContent = skill ? skill.dataset.description : 'Hover or select a skill for details.';
+      badges.forEach(badge => badge.setAttribute('aria-pressed', String(badge === selectedSkill)));
+    }
+    badges.forEach(badge => {
+      badge.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'touch') { hoveredSkill = badge; showSkill(); }
+      });
+      badge.addEventListener('pointerleave', () => {
+        if (hoveredSkill === badge) { hoveredSkill = null; showSkill(); }
+      });
+      badge.addEventListener('focus', () => {
+        if (badge.matches(':focus-visible')) { focusedSkill = badge; showSkill(); }
+      });
+      badge.addEventListener('blur', () => {
+        if (focusedSkill === badge) { focusedSkill = null; showSkill(); }
+      });
+      badge.addEventListener('click', () => {
+        selectedSkill = selectedSkill === badge ? null : badge;
+        showSkill();
+      });
+    });
+
+    const copyButton = document.getElementById('copy-email');
+    const copyLabel = document.getElementById('copy-label');
+    const copyStatus = document.getElementById('copy-status');
+    const email = 'devansh_b@ece.iitr.ac.in';
+    let copyTimer;
+
+    function copyWithSelection() {
+      const field = document.createElement('textarea');
+      field.value = email;
+      field.readOnly = true;
+      field.style.cssText = 'position:fixed;opacity:0;left:0;top:0';
+      document.body.appendChild(field);
+      field.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch (_) {}
+      field.remove();
+      copyButton.focus();
+      return copied;
+    }
+
+    copyButton.addEventListener('click', async () => {
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch (_) {}
+      }
+      if (!copied) copied = copyWithSelection();
+      clearTimeout(copyTimer);
+      copyLabel.textContent = copied ? 'Copied' : 'Copy email';
+      copyStatus.textContent = copied ? 'Email copied to clipboard.' : 'Could not copy. Email: ' + email;
+      copyTimer = setTimeout(() => {
+        copyLabel.textContent = 'Copy email';
+        copyStatus.textContent = '';
+      }, copied ? 2200 : 10000);
+    });
+  </script>
+  <script>
+    (() => {
+      const name = document.querySelector('.typed-name');
+      const fullName = name.textContent;
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const typingDelay = 95;
+      const holdDelay = 10000;
+      let timer, index = 0;
+
+      function typeNext() {
+        name.textContent = fullName.slice(0, ++index);
+        timer = setTimeout(index < fullName.length ? typeNext : start, index < fullName.length ? typingDelay : holdDelay);
+      }
+      function start() {
+        clearTimeout(timer);
+        index = 0;
+        name.textContent = '';
+        timer = setTimeout(typeNext, typingDelay);
+      }
+      function sync() {
+        clearTimeout(timer);
+        if (motion.matches || document.hidden) name.textContent = fullName;
+        else start();
+      }
+      motion.addEventListener('change', sync);
+      document.addEventListener('visibilitychange', sync);
+      sync();
+    })();
+  </script>
+  <script src="avatar.js" defer></script>
+  <script>
+    // A low-resolution wave surface, scaled to the viewport for smooth refraction.
+    (() => {
+      const canvas = document.getElementById('water');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!ctx) return;
+
+      let width, height, current, previous, pixels;
+      let frame = 0, lastTime = 0, accumulator = 0, life = 0;
+      let lastX = -1, lastY = -1, lastMove = 0;
+
+      function resize() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        const scale = Math.max(3, window.innerWidth / 360, window.innerHeight / 260);
+        width = Math.max(4, Math.ceil(window.innerWidth / scale));
+        height = Math.max(4, Math.ceil(window.innerHeight / scale));
+        canvas.width = width;
+        canvas.height = height;
+        current = new Float32Array(width * height);
+        previous = new Float32Array(width * height);
+        pixels = ctx.createImageData(width, height);
+        lastTime = accumulator = life = 0;
+        lastX = lastY = -1;
+      }
+
+      function step() {
+        // The previous buffer also holds the next surface after each update.
+        for (let y = 1; y < height - 1; y++) {
+          for (let x = 1, i = y * width + 1; x < width - 1; x++, i++) {
+            previous[i] = ((current[i - 1] + current[i + 1] +
+              current[i - width] + current[i + width]) * .5 - previous[i]) * .985;
+          }
+        }
+        const swap = current;
+        current = previous;
+        previous = swap;
+      }
+
+      function draw() {
+        const data = pixels.data;
+        for (let y = 1; y < height - 1; y++) {
+          for (let x = 1, i = y * width + 1; x < width - 1; x++, i++) {
+            // Surface slopes catch light on one side and shade the other.
+            const slope = (current[i - 1] - current[i + 1]) * .8 +
+              (current[i - width] - current[i + width]) * .6;
+            const shine = Math.min(1, Math.abs(slope) * 1.8);
+            const p = i * 4;
+            if (slope > 0) {
+              data[p] = 220; data[p + 1] = 249; data[p + 2] = 255;
+            } else {
+              data[p] = 26; data[p + 1] = 96; data[p + 2] = 137;
+            }
+            data[p + 3] = Math.round(shine * 115);
+          }
+        }
+        ctx.putImageData(pixels, 0, 0);
+      }
+
+      function animate(time) {
+        if (reducedMotion.matches || document.hidden) {
+          stop();
+          return;
+        }
+        if (!lastTime) lastTime = time;
+        accumulator += Math.min(time - lastTime, 50);
+        lastTime = time;
+        while (accumulator >= 1000 / 60) {
+          step();
+          accumulator -= 1000 / 60;
+          life--;
+        }
+        draw();
+        if (life > 0) frame = requestAnimationFrame(animate);
+        else stop();
+      }
+
+      function stop() {
+        if (frame) cancelAnimationFrame(frame);
+        frame = lastTime = accumulator = life = 0;
+        current.fill(0);
+        previous.fill(0);
+        pixels.data.fill(0);
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      function disturb(clientX, clientY, strength, radius) {
+        if (reducedMotion.matches || document.hidden) return;
+        const x = clientX / window.innerWidth * width;
+        const y = clientY / window.innerHeight * height;
+        const reach = Math.ceil(radius * 2);
+        for (let row = Math.max(1, Math.floor(y - reach)); row <= Math.min(height - 2, Math.ceil(y + reach)); row++) {
+          for (let col = Math.max(1, Math.floor(x - reach)); col <= Math.min(width - 2, Math.ceil(x + reach)); col++) {
+            const distance = ((col - x) ** 2 + (row - y) ** 2) / (radius * radius);
+            if (distance < 4) current[row * width + col] += strength * Math.exp(-distance * 2);
+          }
+        }
+        life = 300;
+        if (!frame) frame = requestAnimationFrame(animate);
+      }
+
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' && !event.buttons) return;
+        const now = performance.now();
+        const distance = Math.hypot(event.clientX - lastX, event.clientY - lastY);
+        if (now - lastMove < 45 || (lastX >= 0 && distance < 10)) return;
+        lastMove = now;
+        lastX = event.clientX;
+        lastY = event.clientY;
+        disturb(lastX, lastY, .7, 2.6);
+      }, { passive: true });
+      window.addEventListener('pointerdown', event => {
+        disturb(event.clientX, event.clientY, 3.5, 4);
+      }, { passive: true });
+      window.addEventListener('pointerout', event => {
+        if (!event.relatedTarget) lastX = lastY = -1;
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+      reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) stop(); });
+    })();
+  </script>
+</body>
+</html>
