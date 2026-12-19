@@ -41,18 +41,6 @@ It's built with plain HTML, CSS and JavaScript. There are no frameworks, no buil
 
 Download or clone the repository, then open `index.html` in a browser.
 
-You'll get the most reliable behavior by serving the folder over HTTP instead of opening it as a `file://` URL. For example, the Clipboard API needs a secure context such as `localhost`:
-
-```bash
-# Python 3
-python3 -m http.server 8000
-
-# or Node.js
-npx serve
-```
-
-Then visit <http://localhost:8000>.
-
 ## Customizing
 
 | What | Where |
